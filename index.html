@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d8d1ae">
+  <meta name="referrer" content="no-referrer">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="description" content="风把圣诞帽吹跑啦！带上一张照片，走进给你画的雪地小镇。">
+  <meta property="og:title" content="圣诞帽，等等我！">
+  <meta property="og:description" content="变成画里的小人，收下一份圣诞礼物。">
+  <meta property="og:image" content="https://maple2356g-alt.github.io/hat-for-you/assets/share.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://maple2356g-alt.github.io/hat-for-you/">
+  <title>圣诞帽，等等我！</title>
+  <link rel="icon" href="./assets/icon.png">
+  <link rel="preload" href="./assets/cover.webp" as="image">
+  <link rel="preload" href="./assets/winter.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="./winter.css?v=1">
+  <script src="./winter.js?v=1" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-album" viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="24" rx="4"/><circle cx="21.4" cy="11.2" r="2.65"/><path d="M4 22l7-7q1-1 2 0l6 6 3-3q1-1 2 0l4 4"/></symbol>
+ <symbol id="i-camera" viewBox="0 0 32 32"><path d="M3 11Q3 8 6 8h4l2-4h8l2 4h4q3 0 3 3v14q0 3-3 3H6q-3 0-3-3z"/><circle cx="16" cy="17.5" r="6"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 32 32"><path d="M4 16h23M17 6l10 10-10 10"/></symbol>
+ <symbol id="i-note" viewBox="0 0 32 32"><path d="M11 22V8l15-3v15M11 12l15-3"/><g fill="currentColor" stroke="none"><ellipse cx="7" cy="24" rx="5.2" ry="4" transform="rotate(-20 7 24)"/><ellipse cx="22" cy="21" rx="5.2" ry="4" transform="rotate(-20 22 21)"/></g></symbol>
+ <symbol id="i-close" viewBox="0 0 32 32"><path d="M7 7l18 18M25 7 7 25"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="21" rx="3"/><path d="M3 8l13 10L29 8"/></symbol>
+ <symbol id="i-save" viewBox="0 0 32 32"><path d="M16 3v18M8 14l8 8 8-8M3 21v5q0 3 3 3h20q3 0 3-3v-5"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 32 32"><path d="M5 21 22 4q1-1 2 0l4 4q1 1 0 2L11 27l-8 2zM18 8l6 6M5 21l6 6"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 32 32"><path stroke-width="5" d="M10.5 7v18M21.5 7v18"/></symbol>
+</svg>
+<div id="winter" aria-hidden="true"></div>
+<div id="frame">
+<main id="game">
+  <section id="home" class="scene" aria-label="圣诞帽，等等我！">
+    <h1 class="sr">圣诞帽，等等我！</h1>
+    <img class="plate" src="./assets/cover.webp" fetchpriority="high" alt="">
+    <img id="flying" src="./assets/flying.webp" alt="风把帽子吹跑啦" draggable="false">
+    <span class="wink w1"></span><span class="wink w2"></span><span class="wink w3"></span>
+    <div class="actions">
+      <div class="pair">
+        <button id="choose" class="paint"><svg><use href="#i-album"/></svg>选照片</button>
+        <button id="take" class="paint red"><svg><use href="#i-camera"/></svg>拍一张</button>
+      </div>
+      <button id="snow" class="link">用小雪人出发</button>
+    </div>
+  </section>
+  <section id="ready" class="scene" aria-label="是你呀！" hidden>
+    <img class="plate" data-art="welcome" alt="">
+    <div class="polaroid"><canvas id="original" width="320" height="288" aria-label="你选的照片"></canvas></div>
+    <svg class="swoop" viewBox="0 0 70 112" aria-hidden="true"><path d="M13 5C64 17 57 70 35 57C10 40 75 12 52 83L41 104M39 81l2 23 22-9"/></svg>
+    <canvas id="doll" width="770" height="744" role="img" aria-label="你的卡通小人"></canvas>
+    <div class="styles" role="group" aria-label="选择画风">
+      <button id="pencil" aria-pressed="true">彩铅</button>
+      <button id="bookStyle" aria-pressed="false">绘本</button>
+      <button id="adjust"><svg><use href="#i-edit"/></svg>微调</button>
+    </div>
+    <div class="actions">
+      <button class="paint red primary" id="go">去追帽子<svg><use href="#i-arrow"/></svg></button>
+      <button class="link" id="change">换张照片</button>
+    </div>
+  </section>
+  <section id="play" hidden class="scene" aria-label="雪松小径">
+    <img class="plate" id="levelPlate" alt="">
+    <canvas id="stage" width="620" height="1254" aria-label="左右移动，跳上平台，去追圣诞帽"></canvas>
+    <img id="levelName" alt="雪松小径">
+    <div id="hint" role="status"></div>
+    <button class="round" id="pause" aria-label="暂停游戏"><svg><use href="#i-pause"/></svg></button>
+    <div id="keys" role="group" aria-label="游戏操作">
+      <button class="pad" id="left" aria-label="向左走"><svg><use href="#i-arrow"/></svg></button>
+      <button class="pad" id="right" aria-label="向右走"><svg><use href="#i-arrow"/></svg></button>
+      <button class="pad red" id="jump" aria-label="跳跃或爬梯子"><svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </section>
+  <section id="catch" class="scene" hidden aria-label="接住帽子啦"><canvas class="plate" id="movie" width="930" height="1881"></canvas></section>
+  <section id="ending" class="scene" hidden aria-label="圣诞快乐！">
+    <img class="plate" data-art="keepsake" alt="圣诞快乐！帽子是你找到的，祝福是我藏的。maple">
+    <canvas id="victory" width="930" height="1881" aria-label="戴上圣诞帽的你"></canvas>
+    <div class="actions">
+      <div class="pair">
+        <button id="save" class="paint"><svg><use href="#i-save"/></svg>保存贺卡</button>
+        <button id="wish" class="paint red" hidden><svg><use href="#i-mail"/></svg>写封愿望信</button>
+      </div>
+      <button id="again" class="link">再玩一次</button>
+    </div>
+  </section>
+  <button class="round" id="music" aria-label="开启声音" aria-pressed="false"><svg><use href="#i-note"/><path class="slash" d="M4 3l24 26"/></svg></button>
+  <canvas id="snowfall" aria-hidden="true"></canvas>
+  <input type="file" class="file" id="picker" accept="image/*" aria-label="从相册选照片" tabindex="-1">
+  <input type="file" class="file" id="camera" accept="image/*" capture="user" aria-label="拍照" tabindex="-1">
+</main>
+<div id="overlay" hidden>
+  <section class="popup" id="loading" role="dialog" hidden aria-labelledby="loadingTitle">
+    <img src="./assets/flying.webp" class="bobbing" alt="">
+    <h2 id="loadingTitle">在画小小的你</h2>
+    <div class="dots"><i></i><i></i><i></i></div>
+    <p id="progress" role="status">照片只在你的设备上处理</p>
+    <button id="abort" class="link">返回</button>
+  </section>
+  <section class="popup" id="paused" role="dialog" hidden aria-label="休息一下">
+    <img data-art="flying" class="mini" alt="">
+    <h2>歇一歇吧</h2>
+    <p id="help"></p>
+    <button id="resume" class="paint red">继续冒险</button>
+    <button id="retry" class="link">重新出发</button>
+    <button id="toHome" class="link">换个角色</button>
+  </section>
+  <section class="popup" id="secret" role="dialog" hidden aria-label="发现一颗平安果">
+    <canvas id="berry" width="252" height="260"></canvas>
+    <h2>还记得这颗平安果吗？</h2>
+    <p>树洞里，传来了一阵铃铛声。</p>
+    <button id="enter" class="paint red">走进树洞<svg><use href="#i-arrow"/></svg></button>
+    <button id="backToPath" class="link">回到木桥</button>
+  </section>
+  <section class="popup" id="replay" role="dialog" hidden aria-label="再玩一次">
+    <h2>这次往哪儿走？</h2>
+    <p id="replayHint">木桥下面，好像藏着一截红丝带。</p>
+    <button id="fromFork" class="paint red">回到木桥</button>
+    <button id="restart" class="paint">从头出发</button>
+    <button id="newRole" class="link">换个角色</button>
+    <button id="backEnd" class="link">回到贺卡</button>
+  </section>
+  <section class="popup" id="crop" role="dialog" aria-label="调整卡通形象" hidden>
+    <h2>让小人更像你</h2>
+    <p id="cropMessage"></p>
+    <div class="cropPic">
+      <canvas id="framing" width="448" height="448" aria-label="拖动照片让眼睛对准虚线"></canvas>
+      <button id="nextPerson" hidden>换个人</button>
+    </div>
+    <label class="slider">缩放<input type="range" min="0.46" max="3.4" step="0.02" id="zoom" value="1"></label>
+    <label class="slider">旋转<input type="range" min="-180" max="180" step="1" id="roll" value="0"></label>
+    <label id="hairLabel">发长
+      <select id="hair"><option value="auto">自动</option><option value="short">短发</option><option value="bob">齐下巴</option><option value="long">长发</option></select>
+    </label>
+    <label id="frames">绘本眼镜
+      <select id="eyewear"><option value="auto">自动</option><option value="round">圆框</option><option value="square">方框</option><option value="none">不戴</option></select>
+    </label>
+    <button id="useCrop" class="paint red">就这样</button>
+    <div><button class="link" id="resetCrop">重置</button><button class="link" id="skipCrop">返回</button></div>
+  </section>
+</div>
+<section id="mail" hidden aria-label="写给 maple 的愿望信" role="dialog">
+  <div id="pageLetter">
+    <img class="plate" data-art="letter" alt="许个愿吧，写给 maple">
+    <canvas id="sender" width="930" height="620" aria-hidden="true"></canvas>
+    <form id="write" autocomplete="off">
+      <label class="sr" for="message">写给 maple，最多 200 字</label>
+      <textarea id="message" rows="4" maxlength="200" spellcheck="false" placeholder="我希望……"></textarea>
+      <span id="count" aria-hidden="true">0 / 200</span>
+      <div id="mailActions">
+        <button id="post" type="submit" class="paint red" disabled><svg><use href="#i-mail"/></svg><span>寄到 maple 的信箱</span><small>需先开启 VPN</small></button>
+        <button id="make" type="button" class="paint" disabled><svg><use href="#i-album"/></svg>做成微信心愿卡</button>
+      </div>
+    </form>
+    <div id="sent" hidden>
+      <p>你的愿望已经寄到<br>maple 的信箱啦！</p>
+      <button id="mailDone" class="paint red">回到贺卡</button>
+      <button class="link" id="recall">两分钟内可撤回</button>
+    </div>
+    <p id="mailInfo" role="status" hidden></p>
+  </div>
+  <button id="closeMail" class="round" aria-label="收起愿望信"><svg><use href="#i-close"/></svg></button>
+</section>
+<section id="export" hidden role="dialog" aria-label="保存图片">
+  <button id="closeExport" class="round" aria-label="关闭预览"><svg><use href="#i-close"/></svg></button>
+  <div id="photoBox"><img id="exported" alt="长按保存贺卡"></div>
+  <p id="saveHint" role="status"></p>
+  <div class="inline"><a id="download" class="link" download="maple-christmas.jpg">保存图片</a><button class="link" id="editCard">返回</button><button class="link" id="copy" hidden>复制愿望</button></div>
+</section>
+<div id="toast" role="status" hidden></div>
+</div>
+<audio id="tune" loop preload="none" playsinline webkit-playsinline src="./assets/town.mp3"></audio>
+<noscript>请开启浏览器的 JavaScript，和小雪人一起去追圣诞帽吧。</noscript>
+</body>
+</html>

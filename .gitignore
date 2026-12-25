@@ -1,0 +1,12 @@
+# Only the built game is public. Design files, private recordings and tests stay local.
+*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/winter.css
+!/winter.js
+!/assets/
+!/assets/**
+!/models/
+!/models/**
+!/NOTICE.txt

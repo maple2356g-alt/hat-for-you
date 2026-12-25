@@ -1,0 +1,29 @@
+圣诞帽，等等我！   Merry Christmas · maple
+
+原创关卡、动作编排、彩铅插画和圣诞贺卡。
+场景与角色素材由 OpenAI Image Generation 辅助绘制。
+背景器乐与铃声由 OpenAI Sound 生成。
+
+这个页面在设备本地处理照片。画小人时会从本站读取下列模型文件。
+只有主动选择“寄到 maple 的信箱”才向信箱发送愿望文字与投递凭据。
+制作微信心愿卡只生成本地图片。卡片上有你的小人和愿望，请留意分享对象。
+
+Third-party components distributed with this site
+
+• @vladmandic/face-api 1.7.15, face-api.js, Tiny Face Detector and
+  Face Landmark 68 models. MIT license. Vladimir Mandic and Vincent Mühler.
+  https://github.com/vladmandic/face-api
+  https://github.com/justadudewhohacks/face-api.js
+  assets/licenses/face-api.txt
+  assets/licenses/face-api-original.txt
+
+• TensorFlow.js, its WebAssembly backend 4.22.0, and MediaPipe Selfie
+  Segmentation, general TF.js model v1. Apache License 2.0.
+  https://github.com/tensorflow/tfjs
+  https://github.com/tensorflow/tfjs-models/tree/master/body-segmentation
+  https://www.kaggle.com/models/mediapipe/selfie-segmentation
+  assets/licenses/tensorflow.txt
+
+• LXGW WenKai Medium, webfont subset for interface text. SIL OFL 1.1.
+  https://github.com/lxgw/LxgwWenKai
+  assets/licenses/wenkai.txt
